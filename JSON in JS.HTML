@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JS Validation & Async Example</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; }
+    form { max-width: 400px; margin-bottom: 30px; }
+    input { display: block; margin-bottom: 10px; padding: 8px; width: 100%; }
+    .error { color: red; font-size: 14px; margin-bottom: 10px; }
+    button { padding: 10px; background: #007BFF; color: white; border: none; cursor: pointer; }
+    button:hover { background: #0056b3; }
+    #result { margin-top: 20px; padding: 10px; border: 1px solid #ccc; }
+  </style>
+</head>
+<body>
+<h2>Form Validation (Synchronous)</h2>
+  <form id="myForm">
+    <input type="text" id="username" placeholder="Username">
+    <div id="userError" class="error"></div>
+
+    <input type="email" id="email" placeholder="Email">
+    <div id="emailError" class="error"></div>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <h2>Async JavaScript Example</h2>
+  <button id="loadData">Fetch Random User</button>
+  <div id="result"></div>
+
+  <script>
+    document.getElementById("loadData").addEventListener("click", async () => {
+      let resultDiv = document.getElementById("result");
+      resultDiv.textContent = "Loading data... ⏳";
+
+      try {
+        // Example using fetch + async/await
+        let response = await fetch("https://randomuser.me/api/");
+        let data = await response.json();
+        let user = data.results[0];
+
+        resultDiv.innerHTML = `
+          <strong>Name:</strong> ${user.name.first} ${user.name.last} <br>
+          <strong>Email:</strong> ${user.email} <br>
+          <img src="${user.picture.medium}" alt="User Picture">
+        `;
+      } catch (error) {
+        resultDiv.textContent = "Failed to load data ❌";
+      }
+    });
+  </script>
+
+</body>
+</html>
